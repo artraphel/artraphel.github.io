@@ -19,6 +19,10 @@ function init(){
  reveal.append(make('rect',{class:'rf-trace-finish',width:1254,height:1254,fill:'white'}));defs.append(reveal);
  const artwork=make('g',{mask:`url(#${uid}-alpha)`});artwork.append(make('rect',{width:1254,height:1254,fill:`url(#${uid}-color)`,mask:`url(#${uid}-reveal)`}));svg.append(artwork);
  ornament.append(svg);host.prepend(ornament);host.closest('main')?.classList.add('rf-floral-page');host.classList.add('rf-floral-host');
+ // Settle once per page load; scrolling back must not restart the breeze.
+ ornament.addEventListener('animationend',event=>{
+  if(event.target===ornament&&event.animationName==='rf-botanical-settle')host.classList.add('rf-floral-settled');
+ });
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  let imageReady=false,inView=!('IntersectionObserver'in window);
  function update(){
