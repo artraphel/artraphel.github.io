@@ -15,3 +15,11 @@
 @media(max-width:900px){.hero-carousel.rf-floral-host{width:calc(100% - 42px)}.rf-photo-art{width:130%;left:10%;opacity:.68}}
 @media(max-width:600px){.hero-carousel.rf-floral-host{width:calc(100% - 30px)}.rf-photo-art{width:158%;left:-4%;opacity:.62}}
 @media(prefers-reduced-motion:reduce){.rf-floral-ready .rf-trace{stroke-dashoffset:0!important;animation:none!important}.rf-floral-ready .rf-trace-finish{opacity:1!important;animation:none!important}}
+
+
+/* Keep a soft breeze after the original one-time line reveal. */
+.rf-floral-host .rf-photo-art{transform-origin:50% 56%;animation:rf-botanical-breeze 16s ease-in-out infinite;animation-play-state:paused}
+.rf-floral-host.rf-floral-moving .rf-photo-art{animation-play-state:running;will-change:transform}
+.rf-floral-ready:not(.rf-floral-moving) .rf-trace,.rf-floral-ready:not(.rf-floral-moving) .rf-trace-finish{animation-play-state:paused}
+@keyframes rf-botanical-breeze{0%,100%{transform:translateY(-50%) rotate(-.45deg)}50%{transform:translateY(calc(-50% - 2px)) rotate(.45deg)}}
+@media(prefers-reduced-motion:reduce){.rf-floral-host .rf-photo-art{animation:none!important;transform:translateY(-50%)!important;will-change:auto}}
