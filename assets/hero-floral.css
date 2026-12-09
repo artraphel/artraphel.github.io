@@ -17,9 +17,23 @@
 @media(prefers-reduced-motion:reduce){.rf-floral-ready .rf-trace{stroke-dashoffset:0!important;animation:none!important}.rf-floral-ready .rf-trace-finish{opacity:1!important;animation:none!important}}
 
 
-/* Keep a soft breeze after the original one-time line reveal. */
-.rf-floral-host .rf-photo-art{transform-origin:50% 56%;animation:rf-botanical-breeze 16s ease-in-out infinite;animation-play-state:paused}
-.rf-floral-host.rf-floral-moving .rf-photo-art{animation-play-state:running;will-change:transform}
+/* Gentle wind: keep the SVG's drawing/position fixed and composite its outer layer. */
+.rf-floral-host .rf-photo-art{animation:none;transform:translateY(-50%);will-change:auto}
+.rf-floral-host .rf-floral-ornament{
+ transform-origin:50% 65%;
+ transform:translate3d(0,0,0);
+ backface-visibility:hidden;
+ will-change:transform;
+ animation:rf-botanical-soft-wind 28s ease-in-out infinite;
+ animation-play-state:paused;
+}
+.rf-floral-host.rf-floral-moving .rf-floral-ornament{animation-play-state:running}
 .rf-floral-ready:not(.rf-floral-moving) .rf-trace,.rf-floral-ready:not(.rf-floral-moving) .rf-trace-finish{animation-play-state:paused}
-@keyframes rf-botanical-breeze{0%,100%{transform:translateY(-50%) rotate(-.45deg)}50%{transform:translateY(calc(-50% - 2px)) rotate(.45deg)}}
-@media(prefers-reduced-motion:reduce){.rf-floral-host .rf-photo-art{animation:none!important;transform:translateY(-50%)!important;will-change:auto}}
+@keyframes rf-botanical-soft-wind{
+ 0%,100%{transform:translate3d(0,0,0) rotate(-.12deg)}
+ 50%{transform:translate3d(0,0,0) rotate(.12deg)}
+}
+@media(prefers-reduced-motion:reduce){
+ .rf-floral-host .rf-floral-ornament{animation:none!important;transform:none!important;will-change:auto}
+ .rf-floral-host .rf-photo-art{animation:none!important;transform:translateY(-50%)!important}
+}
