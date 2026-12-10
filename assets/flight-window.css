@@ -5,6 +5,14 @@
 .rf-flight-window::before{content:'';position:absolute;inset:-10px;border-radius:inherit;box-shadow:inset 4px 5px 8px #fff9,inset -4px -7px 9px #81796950;pointer-events:none;z-index:2}
 .rf-flight-sky{position:absolute;inset:0;overflow:hidden;border-radius:inherit;background:linear-gradient(#80a8c2,#b8d1dc 48%,#f3f3ea 86%);box-shadow:inset 0 0 14px #3d627e66}
 .rf-flight-cloud-canvas{display:block;width:100%;height:100%;opacity:.94}
+.rf-flight-window{border-color:#e7ddc8;box-shadow:0 0 0 1px #a4875b,0 0 0 5px #fbf5e8,0 0 0 6px #c4ac85,0 0 0 9px #ece1cc,0 20px 52px #7057424a,inset 0 0 0 2px #fff6}
+.rf-flight-window::before{box-shadow:inset 4px 5px 9px #fff9,inset -4px -7px 12px #84674966;z-index:5}
+.rf-flight-sky{background:linear-gradient(#698898,#a3bec5 51%,#f1eee1 87%);border-radius:44% 44% 43% 43% / 31% 31% 33% 33%}
+.rf-flight-glass{z-index:2;box-shadow:inset 2px 3px 13px #3e4a5655,inset 0 0 0 1px #b79c6d88}
+.rf-flight-shade{position:absolute;inset:-1px 0 auto;height:100%;z-index:3;transform:translateY(-74%);border-radius:0 0 30% 30% / 0 0 7% 7%;background:repeating-linear-gradient(0deg,#8f6a3510 0 1px,transparent 1px 5px),linear-gradient(102deg,#d2be9b,#f7eedb 26%,#efe1c9 65%,#d5c19e);box-shadow:0 1px 0 #aa8856,0 3px 0 #f8efdb,0 8px 17px #40322e62;will-change:transform}
+.rf-flight-shade-grip{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);width:34%;height:clamp(7px,1vw,12px);border-radius:99px;border:1px solid #ac8b5e;background:linear-gradient(180deg,#76604b,#a99473 47%,#dac5a2);box-shadow:inset 0 2px 4px #4c3b3466,0 1px 0 #fff5df}
+.rf-flight-plane{position:absolute;display:block;left:50%;top:47%;width:46%;height:auto;z-index:1;opacity:0;transform-origin:center;will-change:transform,opacity;mask-image:linear-gradient(90deg,transparent 0%,#000 10%,#000 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 10%,#000 100%)}
+@media(prefers-reduced-motion:reduce){.rf-flight .rf-flight-text{opacity:1!important;transform:none!important}}
 .rf-flight-glass{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(125deg,#fff5,transparent 28%,transparent 65%,#fff2);box-shadow:inset 5px 5px 14px #3e4c5840;pointer-events:none}
 .rf-flight-copy{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:20px;will-change:transform,opacity}
 .rf-flight-copy>.literary-signature{width:100%;max-width:1120px;margin:0!important;background:transparent!important;overflow:visible;border-color:transparent}
