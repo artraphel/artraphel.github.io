@@ -1,4 +1,4 @@
-.rf-flight{position:relative;isolation:isolate;order:2;flex:none;width:100%;height:230svh;margin-bottom:-100svh;pointer-events:none;z-index:3}
+.rf-flight{position:relative;isolation:isolate;order:2;flex:none;width:100%;height:300svh;margin-bottom:-100svh;pointer-events:none;z-index:3}
 .rf-flight-stage{position:sticky;top:0;height:100svh;min-height:440px;overflow:hidden;isolation:isolate;--rf-x:0px;--rf-y:0px}
 .rf-flight-backdrop{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#fcf9f1 8%,#f3eee3 65%,#e9e4da);z-index:0}
 .rf-flight-window{position:absolute;left:50%;top:51%;width:clamp(220px,26vw,320px);aspect-ratio:.69;border:18px solid #e7e3da;border-radius:48% 48% 45% 45% / 35% 35% 37% 37%;box-sizing:border-box;transform:translate(-50%,-50%);transform-origin:center;z-index:1;box-shadow:0 0 0 2px #b7b3ab,0 0 0 7px #f9f7f0,0 0 0 9px #d6d1c7,0 20px 60px #55594b40,inset 0 0 0 2px #fff;will-change:transform}
@@ -36,7 +36,7 @@
 .rf-flight-skip:focus-visible{outline:2px solid #7b3445;outline-offset:4px}
 .rf-flight-stage.rf-flight-paused *{animation-play-state:paused!important}
 @keyframes rfFlightHint{0%,100%{opacity:.6;transform:translateY(0)}50%{opacity:1;transform:translateY(5px)}}
-@media(max-width:680px){.rf-flight{height:205svh}.rf-flight-window{width:220px;border-width:15px}.rf-flight-copy{padding:12px}.rf-flight-caption{bottom:8%;font-size:11px}}
+@media(max-width:680px){.rf-flight{height:265svh}.rf-flight-window{width:220px;border-width:15px}.rf-flight-copy{padding:12px}.rf-flight-caption{bottom:8%;font-size:11px}}
 @media(prefers-reduced-motion:reduce){.rf-flight{height:auto!important;margin-bottom:0!important}.rf-flight-stage{position:relative;height:auto;min-height:300px}.rf-flight-copy{position:relative;min-height:300px}.rf-flight-window,.rf-flight-backdrop,.rf-flight-dust,.rf-flight-mist,.rf-flight-caption{display:none!important}.rf-flight-copy{opacity:1!important;transform:none!important}.rf-flight *{animation:none!important}}
 @media print{.rf-flight{height:auto!important;margin:0!important}.rf-flight-stage{height:auto;min-height:0;position:static}.rf-flight-copy{position:static}.rf-flight-window,.rf-flight-backdrop,.rf-flight-dust,.rf-flight-mist,.rf-flight-caption{display:none}}
 

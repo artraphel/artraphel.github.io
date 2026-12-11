@@ -57,7 +57,7 @@
   const whiteCloud=cloudSheet(true);
   // Fixed cloud banks become nearer and move beyond the lens as the page descends.
   // The effect is scroll-driven: no video, added network request or perpetual loop.
-  const cloudBanks=[[-.76,-.45,.9],[.72,-.48,1],[-.9,.1,1.05],[.86,.08,.94],[-.63,.56,1.1],[.66,.58,1.12],[.03,-.68,1.12],[0,.74,1.2]];
+  const cloudBanks=[[-.76,-.45,.9],[.72,-.48,1],[-.9,.1,1.05],[.86,.08,.94],[-.63,.56,1.1],[.66,.58,1.12],[.03,-.68,1.12],[0,.74,1.2],[-.96,-.18,.78],[.98,.32,.82]];
   function drawPassage(){
    if(!passageCtx)return;
    const g=passageCtx,w=passage.width,h=passage.height;
@@ -68,18 +68,18 @@
    for(const [u,v,size] of cloudBanks){
     const cw=w*(.77+travel*.95)*size,ch=cw*.625;
     const x=w*(.5+u*depth*.49),y=h*(.64-travel*.32+v*depth*.48);
-    g.globalAlpha=density*.96;
+    g.globalAlpha=density;
     g.drawImage(whiteCloud,x-cw*.5,y-ch*.5,cw,ch);
    }
    // A nearer, central veil passes overhead first, opening the view down to the map.
-   const veil=density*(1-smooth(.63,.86,p));
-   g.globalAlpha=veil*.78;
+   const veil=density*(1-smooth(.66,.88,p));
+   g.globalAlpha=veil*.86;
    const cw=w*(1.15+travel*2.2),ch=cw*.625;
    g.drawImage(whiteCloud,w*.5-cw*.5,h*(.7-travel*.85)-ch*.5,cw,ch);
    g.globalAlpha=1;
   }
-  mistL.style.backgroundImage=`url("${sheets[0].toDataURL()}")`;
-  mistR.style.backgroundImage=`url("${sheets[1].toDataURL()}")`;
+  mistL.style.backgroundImage=`url("${whiteCloud.toDataURL()}")`;
+  mistR.style.backgroundImage=`url("${whiteCloud.toDataURL()}")`;
   let active=false,frame=0,last=0,t=0,p=0,start=0,range=1,px=0,py=0,planeBase=100,disposed=false;
   const clamp=v=>Math.min(1,Math.max(0,v));
   function smooth(a,b,v){const x=clamp((v-a)/(b-a));return x*x*(3-2*x);}
@@ -92,7 +92,11 @@
    passage.width=Math.round(stage.clientWidth*resolution);passage.height=Math.round(stage.clientHeight*resolution);update();
   }
   function update(){
-   p=clamp((scrollY-start)/range);
+   // Keep the original window/plane timing, then give the cloud descent more scroll.
+   const travelled=Math.max(0,scrollY-start);
+   const originalRange=stage.offsetHeight*(innerWidth<=680?1.05:1.3);
+   const cloudStart=Math.min(range,originalRange*.62);
+   p=travelled<=cloudStart?clamp(travelled/originalRange):.62+.38*clamp((travelled-cloudStart)/Math.max(1,range-cloudStart));
    if(reduced.matches){stage.style.opacity='1';drawPassage();return;}
    const zoom=smooth(.11,.79,p);
    const shutter=smooth(.045,.27,p);
@@ -116,7 +120,7 @@
    caption.style.opacity=String(1-smooth(.08,.27,p));
    caption.style.visibility=p>.3?'hidden':'visible';
    const fog=smooth(.35,.62,p)*(1-smooth(.72,.99,p));
-   mistL.style.opacity=String(fog*.38);mistR.style.opacity=String(fog*.35);
+   mistL.style.opacity=String(fog*.48);mistR.style.opacity=String(fog*.44);
    const spread=smooth(.6,1,p);
    mistL.style.transform=`translate(${-spread*48}%,${-spread*15}%) scale(${1+spread*.15})`;
    mistR.style.transform=`translate(${spread*48}%,${spread*12}%) scaleX(-1)`;
